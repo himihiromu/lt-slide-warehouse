@@ -1,15 +1,16 @@
 ---
 import { getCollection, render } from 'astro:content';
-import "reveal.js/reveal.css";
-import "reveal.js/theme/black.css";
+import 'reveal.js/reveal.css';
+import 'reveal.js/theme/black.css';
 //const Reveal = require('reveal.js')
 export async function getStaticPaths() {
-    const slideEntries = await getCollection('slides');
-    return slideEntries.map(entry => {
-        return ({
-            params: { slug: entry.id }, props: { entry },
-        })
-    });
+	const slideEntries = await getCollection('slides');
+	return slideEntries.map((entry) => {
+		return {
+			params: { slug: entry.id },
+			props: { entry },
+		};
+	});
 }
 
 // params

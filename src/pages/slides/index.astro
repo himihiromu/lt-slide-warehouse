@@ -1,12 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import HeaderLink from '../../components/HeaderLink.astro';
-import Footer from '../../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
-import { getCollection } from 'astro:content';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
-const posts = (await getCollection('slides'))
+const posts = await getCollection('slides');
 ---
 
 <!doctype html>

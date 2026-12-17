@@ -65,9 +65,7 @@ const ensureOutputFile = async (
 	await fs.writeFile(outputFile, stdout, 'utf8');
 };
 
-export default (
-	pandocOptions: Partial<PandocOptions> = {},
-): AstroIntegration => ({
+export default (pandocOptions: Partial<PandocOptions> = {}): AstroIntegration => ({
 	name: 'pandoc-builder',
 	hooks: {
 		'astro:config:done': async ({ config, logger }) => {
@@ -88,7 +86,6 @@ export default (
 
 			await fs.mkdir(outputDir, { recursive: true });
 
-
 			const slideEntries = await fs.readdir(sourceDir, { withFileTypes: true });
 			const files = slideEntries
 				.filter((entry) => entry.isFile())
@@ -99,10 +96,7 @@ export default (
 			await Promise.all(
 				files.map(async (file) => {
 					const inputFile = path.join(sourceDir, file);
-					const outputFile = path.join(
-						outputDir,
-						`${path.basename(file, path.extname(file))}.md`,
-					);
+					const outputFile = path.join(outputDir, `${path.basename(file, path.extname(file))}.md`);
 
 					try {
 						await ensureOutputFile(inputFile, outputFile, args);
