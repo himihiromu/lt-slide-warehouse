@@ -6,9 +6,9 @@ type Props = HTMLAttributes<'a'>;
 const { href, class: className, ...props } = Astro.props;
 
 const { pathname } = Astro.url;
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + subpath?.[0];
-const transitionDestination = '/' + subpath?.[0] + href
+const subpath = pathname.match(/[^/]+/g);
+const isActive = href === pathname || href === `/${subpath?.[0]}`;
+const transitionDestination = `/${subpath?.[0]}${href}`;
 ---
 
 <a href={transitionDestination} class:list={[className, { active: isActive }]} {...props}>
